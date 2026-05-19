@@ -1,0 +1,36 @@
+/* Tailwind directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* =========================================
+     COULEURS POINTIVA (HEX)
+     ========================================= */
+  
+  /* Textes */
+  --text-titre: #1F2937;      /* Gris foncé professionnel */
+  --text-normal: #6B7280;     /* Gris moyen lisible */
+  --text-muted: #9CA3AF;      /* Gris clair (Placeholder) */
+  
+  /* Sidebar - État Actif */
+  --active-bg: #EEF2FF;       /* Lavande clair */
+  --active-text: #6366F1;     /* Violet/Indigo */
+  
+  /* Alertes / Erreurs */
+  --error-text: #B91C1C;      /* Rouge brique */
+  --error-bg: #FEF2F2;        /* Rouge très clair */
+  
+  /* Bouton "Actualiser" (Dégradé) */
+  --gradient-start: #3B82F6;  /* Bleu */
+  --gradient-end: #10B981;    /* Vert */
+  
+  /* Déconnexion (Optionnel) */
+  --logout-bg: #FFF1F2;       /* Rose très pâle */
+  --logout-text: #9F1239;     /* Rouge rosé */
+  
+  /* Fonds & Bordures */
+  --bg-main: #F9FAFB;         /* Fond principal */
+  --bg-surface: #FFFFFF;      /* Fond des cartes */
+  --border-color: #E5E7EB;    /* Bordures standard */
+}
