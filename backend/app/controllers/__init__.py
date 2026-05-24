@@ -2,3 +2,10 @@ from .test_controller import test_db
 from .auth_controller import login_employe, login_admin
 from .profil_controller import get_profil_admin,get_profil_employe,update_profil_admin,update_profil_employe,update_password_admin,update_password_employe
 from.requete_motdepasse_controller import  creer_requete, get_all_requetes, get_requete_by_id,traiter_requete,supprimer_requete
+from .admin_employe_controller import get_all_employes,get_employe_by_id, create_employe,update_employe,delete_employe,toggle_actif
+from .recompense_admin_controller import *
+from .pointage_admin_controller import *
+from .echange_admin_controller import *
+from .Pointage_employe_controller import get_pointages_employe,get_pointage_employe_by_id
+from .recompense_employe_controller import get_all_recompenses_employe,  get_recompense_by_id_employe
+from .echange_employe_controller import *

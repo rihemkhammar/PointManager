@@ -6,6 +6,11 @@ import Rewards     from "./page/admin/Rewards.jsx";
 import History     from "./page/admin/History.jsx";
 import AdminDashboard    from "./page/admin/AdminDashboard.jsx";
 
+import EmployerLayout from "./layouts/EmployeLayout.jsx";
+import RecompensesPage   from "./page/employe/recompenses.jsx";
+//import History     from "./page/admin/History.jsx";
+import EmployeDashboard   from "./page/employe/EmployeDashboard.jsx";
+
 export default function AppRoutes() {
   return (
     <Routes>
@@ -20,6 +25,14 @@ export default function AppRoutes() {
         <Route path="dashboard"    element={<AdminDashboard />} />
         <Route path="recompenses" element={<Rewards />} />
         <Route path="historique"  element={<History />} />
+        <Route path="*"           element={<Navigate to="dashboard" replace />} />
+      </Route>
+      {/* Empolyer */}
+      <Route path="/employe" element={<EmployerLayout />}>
+        <Route index              element={<Navigate to="dashboard" replace />} />
+        <Route path="dashboard"    element={<EmployeDashboard />} />
+       <Route path="recompenses" element={<RecompensesPage  />} />
+       {/* <Route path="historique"  element={<History />} />*/}
         <Route path="*"           element={<Navigate to="dashboard" replace />} />
       </Route>
 

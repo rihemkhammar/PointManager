@@ -128,6 +128,215 @@ export const updatePassword = async (oldPassword, newPassword) => {
   const res = await api.patch(url, { oldPassword, newPassword });
   return res.data;
 };
+// ==========================
+// ADMIN - EMPLOYÉS
+// ==========================
+
+// 🔹 Liste des employés
+export const getAllEmployes = async () => {
+  const res = await api.get("/admin/employes/");
+  return res.data;
+};
+
+// 🔹 Voir un employé par ID
+export const getEmployeById = async (id) => {
+  const res = await api.get(`/admin/employes/${id}`);
+  return res.data;
+};
+
+// 🔹 Ajouter un employé
+export const createEmploye = async (data) => {
+  const res = await api.post("/admin/employes/", data);
+  return res.data;
+};
+
+// 🔹 Modifier un employé
+export const updateEmploye = async (id, data) => {
+  const res = await api.put(`/admin/employes/${id}`, data);
+  return res.data;
+};
+
+// 🔹 Supprimer un employé
+export const deleteEmploye = async (id) => {
+  const res = await api.delete(`/admin/employes/${id}`);
+  return res.data;
+};
+
+// 🔹 Activer / désactiver employé
+export const toggleEmployeActif = async (id) => {
+  const res = await api.patch(`/admin/employes/${id}/toggle-actif`);
+  return res.data;
+};
+// ==========================
+// ADMIN - RECOMPENSES
+// ==========================
+
+// 🔹 Liste des récompenses
+export const getAllRecompenses = async () => {
+  const res = await api.get("/admin/recompenses/");
+  return res.data;
+};
+
+// 🔹 Voir une récompense par ID
+export const getRecompenseById = async (id) => {
+  const res = await api.get(`/admin/recompenses/${id}`);
+  return res.data;
+};
+
+// 🔹 Ajouter une récompense
+export const createRecompense = async (data) => {
+  const res = await api.post("/admin/recompenses/", data);
+  return res.data;
+};
+
+// 🔹 Modifier une récompense
+export const updateRecompense = async (id, data) => {
+  const res = await api.put(`/admin/recompenses/${id}`, data);
+  return res.data;
+};
+
+// 🔹 Supprimer une récompense
+export const deleteRecompense = async (id) => {
+  const res = await api.delete(`/admin/recompenses/${id}`);
+  return res.data;
+};
+
+
+
+// ================================
+//  POINTAGE (ADMIN)
+// ================================
+// CREATE
+export const createPointage = async (data) => {
+  const res = await api.post("/admin/pointages/", data);
+  return res.data;
+};
+
+
+
+// GET ALL 
+
+export const getAllPointages = async () => {
+  const res = await api.get("/admin/pointages/");
+  return res.data;
+};
+
+
+
+// GET ONE POINTAGE
+
+export const getPointageById = async (id) => {
+  const res = await api.get(`/admin/pointages/${id}`);
+  return res.data;
+};
+
+
+
+// UPDATE POINTAGE
+export const updatePointage = async (id, data) => {
+  const res = await api.put(`/admin/pointages/${id}`, data);
+  return res.data;
+};
+
+
+
+// DELETE POINTAGE
+
+export const deletePointage = async (id) => {
+  const res = await api.delete(`/admin/pointages/${id}`);
+  return res.data;
+};
+
+
+
+
+// ================================
+// CREATE ECHANGE
+// ================================
+export const createEchange = async (data) => {
+  const res = await api.post("/admin/echanges/", data);
+  return res.data;
+};
+
+
+// ================================
+// GET ALL
+// ================================
+export const getAllEchanges = async () => {
+  const res = await api.get("/admin/echanges/");
+  return res.data;
+};
+
+
+// ================================
+// GET ONE
+// ================================
+export const getEchangeById = async (id) => {
+  const res = await api.get(`/admin/echanges/${id}`);
+  return res.data;
+};
+
+
+// ================================
+// UPDATE
+// ================================
+export const updateEchange = async (id, data) => {
+  const res = await api.put(`/admin/echanges/${id}`, data);
+  return res.data;
+};
+
+
+// ================================
+// DELETE
+// ================================
+export const deleteEchange = async (id) => {
+  const res = await api.delete(`/admin/echanges/${id}`);
+  return res.data;
+};
+
+// GET ALL — historique des pointages d'un employé
+export const getPointagesEmploye = async (employeId) => {
+  const res = await api.get(`/employe/${employeId}/pointages/`);
+  return res.data;
+};
+// GET ONE — détail d'un pointage par ID
+export const getPointageEmployeById = async (employeId, pointageId) => {
+  const res = await api.get(`/employe/${employeId}/pointages/${pointageId}`);
+  return res.data;
+};
+
+
+// ==========================
+// EMPLOYÉ - RÉCOMPENSES
+// ==========================
+
+// 🔹 Liste des récompenses actives
+export const getAllRecompensesEmploye = async () => {
+  const res = await api.get("/employe/recompenses/");
+  return res.data;
+};
+
+// 🔹 Voir une récompense par ID
+export const getRecompenseByIdEmploye = async (id) => {
+  const res = await api.get(`/employe/recompenses/${id}`);
+  return res.data;
+};
+
+// ==========================
+// EMPLOYÉ - ÉCHANGES
+// ==========================
+
+// 🔹 Historique des échanges
+export const getHistoriqueEchanges = async () => {
+  const res = await api.get("/employe/echanges/");
+  return res.data;
+};
+
+// 🔹 Effectuer un échange
+export const effectuerEchange = async (recompense_id) => {
+  const res = await api.post("/employe/echanges/", { recompense_id });
+  return res.data;
+};
 
 
 export default api;
